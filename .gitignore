@@ -1,0 +1,8 @@
+**
+!.vscode/
+!common/
+!day*/
+!inputs/
+!.gitignore
+!go.work
+!README.md
