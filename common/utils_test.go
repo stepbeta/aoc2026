@@ -1,8 +1,6 @@
 package common
 
 import (
-	"os"
-	"path/filepath"
 	"reflect"
 	"testing"
 )
@@ -38,13 +36,7 @@ func TestReadLines(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			// Create a temporary file for this specific test case
-			tmpDir := t.TempDir()
-			tmpFile := filepath.Join(tmpDir, "input.txt")
-			err := os.WriteFile(tmpFile, []byte(tt.content), 0644)
-			if err != nil {
-				t.Fatalf("failed to create temp file: %v", err)
-			}
+			tmpFile := WriteTempFile(t, tt.content)
 
 			// Run the function under test
 			got, err := ReadLines(tmpFile)

@@ -10,31 +10,28 @@ import (
 	"github.com/stepbeta/aoc2026/common"
 )
 
-var (
-	inputPath = "input.txt"
-)
-
 type ItemCount struct {
 	Value string
 	Count int
 }
 
 func main() {
+	inputPath := "input.txt"
 	if len(os.Args) > 1 {
 		inputPath = os.Args[1]
 	}
-	items, err := readAndSortInput()
+	items, err := readAndSortInput(inputPath)
 	if err != nil {
 		log.Fatalf("failed to read and sort input: %v", err)
 	}
 
-	topResult, err := getrequentResult(items, true)
+	topResult, err := getCandidatesResult(items, true)
 	if err != nil {
 		log.Fatalf("topResult -- failed to convert item: %v", err)
 	}
 	fmt.Println("topResult:", topResult)
 
-	bottomResult, err := getrequentResult(items, false)
+	bottomResult, err := getCandidatesResult(items, false)
 	if err != nil {
 		log.Fatalf("bottomResult -- failed to convert item: %v", err)
 	}
@@ -42,7 +39,7 @@ func main() {
 
 }
 
-func readAndSortInput() ([]ItemCount, error) {
+func readAndSortInput(inputPath string) ([]ItemCount, error) {
 	lines, err := common.ReadLines(inputPath)
 	if err != nil {
 		return nil, err
@@ -63,14 +60,16 @@ func readAndSortInput() ([]ItemCount, error) {
 	return items, nil
 }
 
-func getrequentResult(items []ItemCount, top bool) (int, error) {
+func getCandidatesResult(items []ItemCount, top bool) (int, error) {
 	var freq []ItemCount
+	label := "bottom"
 	if top {
 		freq = items[:3]
+		label = "top"
 	} else {
 		freq = items[len(items)-3:]
 	}
-	fmt.Println("Chosen frequent items:", freq)
+	fmt.Printf("[%s] Chosen frequent items: %v\n", label, freq)
 	result := 1
 	for _, item := range freq {
 		i, err := strconv.Atoi(item.Value)

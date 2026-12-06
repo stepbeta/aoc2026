@@ -12,6 +12,15 @@
             "program": "${workspaceFolder}/day01",
             "cwd": "${workspaceFolder}",
             "args": ["inputs/day01.txt"]
+        },
+        {
+            "name": "Debug Day 02",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/day02",
+            "cwd": "${workspaceFolder}",
+            "args": ["inputs/day02.txt"]
         }
     ]
 }
