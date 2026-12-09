@@ -18,7 +18,7 @@ var (
 	// green (g)
 	// blue (b)
 	// violet (v)
-	pattern = []string{"r", "o", "y", "g", "b", "v"}
+	pattern       = []string{"r", "o", "y", "g", "b", "v"}
 	rankedPattern = []string{"o", "y", "g", "b", "v", "r"}
 )
 

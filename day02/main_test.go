@@ -60,6 +60,7 @@ func TestStepDistance(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			got, err := stepDistance(tt.current, tt.next)
 			if (err != nil) != tt.expectError {
 				t.Fatalf("stepDistance() error = %v, expectError %v", err, tt.expectError)
@@ -120,6 +121,7 @@ func TestComputeDistance(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			got, err := computeDistance(tt.program)
 			if (err != nil) != tt.expectError {
 				t.Fatalf("computeDistance() error = %v, expectError %v", err, tt.expectError)
@@ -168,6 +170,7 @@ func TestRearrangeProgramWithDistance(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			got := rearrangeProgram(tt.program)
 			if got != tt.want {
 				t.Errorf("rearrangeProgram() got = %v, want %v", got, tt.want)

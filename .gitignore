@@ -5,4 +5,5 @@
 !inputs/
 !.gitignore
 !go.work
+!Makefile
 !README.md

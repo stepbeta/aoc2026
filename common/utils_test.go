@@ -36,6 +36,7 @@ func TestReadLines(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			tmpFile := WriteTempFile(t, tt.content)
 
 			// Run the function under test
@@ -55,6 +56,7 @@ func TestReadLines(t *testing.T) {
 
 	// 3. Test an error case separately (like a non-existent file)
 	t.Run("file does not exist", func(t *testing.T) {
+		t.Parallel()
 		_, err := ReadLines("nonexistent_path_xyz.txt")
 		if err == nil {
 			t.Error("expected error for non-existent file, got nil")
